@@ -10,8 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
 const data = JSON.parse(fs.readFileSync(path.join(root, 'content/apps.json'), 'utf8'));
 const guides = JSON.parse(fs.readFileSync(path.join(root, 'content/guides.json'), 'utf8'));
-const TAVUS = `    <script src="https://unpkg.com/@tavus/widget@latest"></script>
-    <tavus-widget deployment-id="e3816ac1-c55a-4c39-84a2-bf463147d454"></tavus-widget>
+const ELEVENLABS = `    <elevenlabs-convai agent-id="agent_3801m0sbaw42een8cnyezcsc21hq"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 `;
 const homeTpl = fs.readFileSync(path.join(root, 'content/home.html'), 'utf8');
 
@@ -145,7 +144,7 @@ ${body}
     </main>
 ${footer()}
     <script src="/assets/js/site.js?v=${V}" defer></script>
-${TAVUS}</body>
+${ELEVENLABS}</body>
 </html>
 `;
 }
@@ -213,7 +212,7 @@ ${data.coming.map(soonCard).join('\n')}
     </main>
 ${footer()}
     <script src="/assets/js/site.js?v=${V}" defer></script>
-${TAVUS}</body>
+${ELEVENLABS}</body>
 </html>
 `;
 }
@@ -304,7 +303,7 @@ ${guidePanel(a)}    <aside class="other-apps" aria-label="Other apps">
     </main>
 ${footer()}
     <script src="/assets/js/site.js?v=${V}" defer></script>
-${TAVUS}</body>
+${ELEVENLABS}</body>
 </html>
 `;
 }
@@ -358,7 +357,7 @@ ${sec}
     </main>
 ${footer()}
     <script src="/assets/js/site.js?v=${V}" defer></script>
-${TAVUS}</body>
+${ELEVENLABS}</body>
 </html>
 `;
 }
@@ -381,7 +380,7 @@ ${rows}
     </main>
 ${footer()}
     <script src="/assets/js/site.js?v=${V}" defer></script>
-${TAVUS}</body>
+${ELEVENLABS}</body>
 </html>
 `;
 }
