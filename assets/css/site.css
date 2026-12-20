@@ -523,3 +523,6 @@ footer .linklike:hover { color: var(--neon-green); }
   .text-container { padding: 26px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .app-card, .cta-btn, .action-button { transition: none; } .app-card:hover { transform: none; } }
+
+/* Hide Netlify injected badge */
+#nl-badge-frame, iframe[src*="netlify.com"], [data-netlify-badge] { display: none !important; visibility: hidden !important; width: 0 !important; height: 0 !important; }

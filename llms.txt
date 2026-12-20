@@ -1,0 +1,24 @@
+# Pathway Devs
+
+> Systems architecture, custom AI automation, SOP templates, CRM integration, and working web apps built and operated by Pathway Devs (John Gault & Sons LLC).
+
+## Live Web Apps & Tools
+- [PolicyPilot](https://pathwaydevs.online): Policy drafting on the web: questionnaire in, hosted policy documents out.
+- [AutoBridge](https://pathwaydevs.store): Free AI browser command center. MCP tools and user scripts. Ads, not subscriptions.
+- [Pathway Formation](https://pathwaydevs.software): LLC formation desk. A wizard prepares your articles and the 50-state fee table is public.
+- [Round Table](https://a.pathwaydevs.me): A table of AI seats you set up one by one, with a shared idea board.
+- [AI Reality](https://b.pathwaydevs.me): A multi-AI chat room. Several linked AIs, an idea board, your own API key.
+- [Almost Uncensored TV](https://video.pathwaydevs.org): A video platform with broad creative freedom, and two hard exclusions.
+- [Pathway Total Compliance](https://pathwayapps.tech/): Compliance policy and legal document generator for websites and apps.
+- [Sniper](https://pathwaydevs.com/): Free domain appraisal and valuation tool.
+- [Free Policy Checker](https://check.pathwaydevs.me/): Free scanner for website and app privacy, terms, cookie, and refund policy links.
+- [Free Business Tools Hub](https://tools.pathwaydevs.me/): Hub for free business utilities including LLC name checks and policy checks.
+
+## Key Pages
+- [Home](https://pathwaydevs.tech/)
+- [Apps Directory](https://pathwaydevs.tech/apps/)
+- [Policies](https://pathwaydevs.tech/policies/)
+
+## Contact
+- Email: support@pathwaydevs.org
+- Business Phone: 231-320-1550

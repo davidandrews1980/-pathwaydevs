@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
 const data = JSON.parse(fs.readFileSync(path.join(root, 'content/apps.json'), 'utf8'));
 const guides = JSON.parse(fs.readFileSync(path.join(root, 'content/guides.json'), 'utf8'));
-const ELEVENLABS = `    <elevenlabs-convai agent-id="agent_3801m0sbaw42een8cnyezcsc21hq"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+const ELEVENLABS = `    <elevenlabs-convai agent-id="agent_3801m0sbaw42een8cnyezcsc21hq"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.34.0" async type="text/javascript"></script>
 `;
 const homeTpl = fs.readFileSync(path.join(root, 'content/home.html'), 'utf8');
 
@@ -65,11 +65,7 @@ function header(activeKey) {
     return `                <li><a href="${href}" id="nav-${k}"${tab} class="${isActive ? 'active' : ''}"${isActive ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`;
   }).join('\n');
   return `    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="motto-bar">
-        SCIRMEN &bull; ENECH &bull; TRIUWA &bull; AITHGHEN
-    </div>
-
-    <header>
+<header>
         <a class="logo-container" href="/" aria-label="Pathway Devs home">
             <img src="/assets/logo-128.webp" width="64" height="76" alt="John Gault · Pathway Devs · Inti Sine Sune crest" class="logo-img">
             <span class="brand-name">Pathway <span>Devs</span></span>
@@ -127,12 +123,19 @@ function buildHome() {
     .replace('{{HOME_APP_CARDS}}', data.live.map(homeCard).join('\n'))
     .replace(/\{\{PHONE\}\}/g, cfg.businessPhone)
     .replace(/\{\{TEXT\}\}/g, cfg.textPhone);
-  const title = 'Pathway Devs | Systems Architecture, AI Automation & Working Apps';
+  const title = 'Pathway Devs | AI Automation & Working Apps';
   const desc = 'Systems architecture, custom AI automation, SOP templates and CRM integration for mid-sized businesses, plus live apps we built and run ourselves.';
-  const ld = {
-    '@context': 'https://schema.org', '@type': 'Organization', name: 'Pathway Devs', legalName: legal, url: abs('/'),
-    logo: abs('/assets/apple-touch-icon.png'), telephone: '+1-' + cfg.businessPhone,
-  };
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Organization', name: 'Pathway Devs', legalName: legal, url: abs('/'),
+      logo: abs('/assets/apple-touch-icon.png'), telephone: '+1-' + cfg.businessPhone,
+      email: 'support@pathwaydevs.org',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pathway Devs', url: abs('/'),
+      description: desc,
+    },
+  ];
   const extra = `    <script type="application/ld+json">${JSON.stringify(ld)}</script>\n`;
   return head({ title, desc, canonical: '/', ogImage: '/assets/og/default.jpg', extra }) + `
 <body>
@@ -410,5 +413,65 @@ for (const a of data.live) write(`apps/${a.slug}/index.html`, buildApp(a));
 for (const g of guides) write(`apps/${g.app}/${g.slug}/index.html`, buildGuide(g));
 write('policies/index.html', buildPolicies());
 write('sitemap.xml', buildSitemap());
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
+
+function buildLlms() {
+  const appLines = data.live.map((a) => `- [${a.name}](${a.url}): ${a.cardBlurb}`).join('\n');
+  return `# Pathway Devs
+
+> Systems architecture, custom AI automation, SOP templates, CRM integration, and working web apps built and operated by Pathway Devs (John Gault & Sons LLC).
+
+## Live Web Apps & Tools
+${appLines}
+- [Pathway Total Compliance](https://pathwayapps.tech/): Compliance policy and legal document generator for websites and apps.
+- [Sniper](https://pathwaydevs.com/): Free domain appraisal and valuation tool.
+- [Free Policy Checker](https://check.pathwaydevs.me/): Free scanner for website and app privacy, terms, cookie, and refund policy links.
+- [Free Business Tools Hub](https://tools.pathwaydevs.me/): Hub for free business utilities including LLC name checks and policy checks.
+
+## Key Pages
+- [Home](${abs('/')})
+- [Apps Directory](${abs('/apps/')})
+- [Policies](${abs('/policies/')})
+
+## Contact
+- Email: support@pathwaydevs.org
+- Business Phone: ${cfg.businessPhone}
+`;
+}
+
+write('llms.txt', buildLlms());
+write('robots.txt', `User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Grok
+Allow: /
+
+Sitemap: ${abs('/sitemap.xml')}
+`);
 console.log(`built ${2 + data.live.length} pages; public name: ${legal}`);
